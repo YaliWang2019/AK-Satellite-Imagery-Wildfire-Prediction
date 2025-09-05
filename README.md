@@ -25,7 +25,7 @@ Additional ground data sources:
 
 3). Alaska Fire Service (AFS) Wildfire Data: Historical ignition source data (lightning, human activity).
 
-**Current Status:** This project is currently in the research stage.
+**Current Status:** The project is in the early research stage. No production code exists yet, but the focus is on reviewing prior work, collecting datasets, and designing preprocessing pipelines.
 
 **Expected Outcomes:** 
 This project aims to develop a deep-learning model that predicts wildfire risk in Alaska using a combination of satellite and ground-based weather data. The expected outcome of this project would involve both the dataset preprocessing pipeline and the performance of the developed model. Especially, the dataset preprocessing would include how to process the pre-fire and post-fire images efficiently and integrate the ground-based data with satellite imagery. Expected outcomes include:
@@ -36,11 +36,11 @@ Fire risk classification: Given pre-fire satellite images, the model predicts th
 
 1). Data pipeline development:
 
-Preprocessing satellite images: Band selection, geospatial cropping, cloud removal (For this step, we are mostly interested in analyzing [Sentinel-2 data](https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-2));
+Preprocessing satellite images: Band selection, geospatial cropping, cloud removal (For this step, we focus on analyzing [Sentinel-2 data](https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-2));
 
 Synthetic Aperture Radar (SAR) analysis: Extracting fuel moisture & terrain features (For this step, we are mostly interested in extracting information like vegetation density and soil moisture from [Sentinel-1 SAR data](https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-1));
 
-Time-series weather data integration: Incorporating temperature, wind, and humidity. We have access to past decades of weather data for almost the past 30 years for multiple different places in Alaska.
+Time-series weather data integration: Incorporating temperature, wind, and humidity. We have access to past decades of weather data for almost the past 30 years for multiple locations across Alaska.
 
 2). Model training and prediction:
 
@@ -58,6 +58,7 @@ A report on model performance and fire risk metrics.
 
 **Discussion Forum:** [https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions)
 
-**Effort:** 350 Hours
+|   Effort   |  Difficulty |
+| ---------- | ----------- |
+| ~350 Hours | Medium/Hard |
 
-**Difficulty Level:** Medium/Hard
