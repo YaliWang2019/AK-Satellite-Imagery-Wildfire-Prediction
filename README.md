@@ -27,6 +27,12 @@ Additional ground data sources:
 
 **Current Status:** This project is currently in the research stage.
 
+## Quick Start
+
+**New Contributors**: Start with our [Setup & Environment Guide](docs/setup.md) to get your development environment ready.
+
+**Prerequisites**: Python 3.8+, GDAL, and geospatial libraries. See the setup guide for detailed instructions.
+
 **Expected Outcomes:** 
 This project aims to develop a deep-learning model that predicts wildfire risk in Alaska using a combination of satellite and ground-based weather data. The expected outcome of this project would involve both the dataset preprocessing pipeline and the performance of the developed model. Especially, the dataset preprocessing would include how to process the pre-fire and post-fire images efficiently and integrate the ground-based data with satellite imagery. Expected outcomes include:
 
@@ -54,9 +60,17 @@ A report on model performance and fire risk metrics.
 
 **Code Challenge:** Experience with multi-band satellite imagery, geospatial data processing (like ArcGIS Pro), and remote sensing.
 
-**Source Code:** [https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction) (New Project)
+## Resources
 
-**Discussion Forum:** [https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions)
+- **Source Code:** [GitHub Repository](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction)
+- **Discussion Forum:** [GitHub Discussions](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions)
+- **Setup Guide:** [docs/setup.md](docs/setup.md)
+
+## Contributing
+
+1. Read the [Setup & Environment Guide](docs/setup.md)
+2. Join the [Discussion Forum](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions)
+3. Check open issues and contribute!
 
 **Effort:** 350 Hours
 
