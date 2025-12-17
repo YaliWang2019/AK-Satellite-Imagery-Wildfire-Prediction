@@ -27,12 +27,6 @@ Additional ground data sources:
 
 **Current Status:** This project is currently in the research stage.
 
-## Quick Start
-
-**New Contributors**: Start with our [Setup & Environment Guide](docs/setup.md) to get your development environment ready.
-
-**Prerequisites**: Python 3.8+, GDAL, and geospatial libraries. See the setup guide for detailed instructions.
-
 **Expected Outcomes:** 
 This project aims to develop a deep-learning model that predicts wildfire risk in Alaska using a combination of satellite and ground-based weather data. The expected outcome of this project would involve both the dataset preprocessing pipeline and the performance of the developed model. Especially, the dataset preprocessing would include how to process the pre-fire and post-fire images efficiently and integrate the ground-based data with satellite imagery. Expected outcomes include:
 
@@ -68,9 +62,12 @@ A report on model performance and fire risk metrics.
 
 ## Contributing
 
-1. Read the [Setup & Environment Guide](docs/setup.md)
-2. Join the [Discussion Forum](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions)
-3. Check open issues and contribute!
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for detailed instructions on how to get started.
+
+**Quick Links:**
+- [Setup Guide](docs/setup.md) - Development environment setup
+- [Discussions](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions) - Ask questions and share ideas
+- [Issues](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/issues) - Report bugs or request features
 
 **Effort:** 350 Hours
 
