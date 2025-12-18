@@ -25,9 +25,92 @@ Additional ground data sources:
 
 3). Alaska Fire Service (AFS) Wildfire Data: Historical ignition source data (lightning, human activity).
 
-**Current Status:** This project is currently in the research stage.
+## Project Architecture
 
-**Expected Outcomes:** 
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Alaska Wildfire Prediction               │
+└─────────────────────────────────────────────────────────────┘
+                                │
+                                ▼
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Data Sources  │    │  Preprocessing  │    │  ML Pipeline    │
+│                 │    │                 │    │                 │
+│ • Sentinel-1/2  │───▶│ • Cloud Removal │───▶│ • CNN-LSTM      │
+│ • Landsat 8/9   │    │ • Band Selection│    │ • Feature Eng   │
+│ • MODIS/VIIRS   │    │ • CRS Transform │    │ • Risk Classify │
+│ • ERA5 Weather  │    │ • Time Alignment│    │ • Validation    │
+│ • AFS Fire Data │    │ • SAR Analysis  │    │                 │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+                                │                        │
+                                ▼                        ▼
+                    ┌─────────────────┐    ┌─────────────────┐
+                    │  Data Storage   │    │  Visualization  │
+                    │                 │    │                 │
+                    │ • Raw Data      │    │ • GIS Dashboard │
+                    │ • Processed     │    │ • Risk Maps     │
+                    │ • Features      │    │ • Time Series   │
+                    │ • Models        │    │ • Reports       │
+                    └─────────────────┘    └─────────────────┘
+```
+
+## Project Structure
+
+```
+AK-Satellite-Imagery-Wildfire-Prediction/
+├── data/
+│   ├── raw/                 # Original satellite and weather data
+│   ├── processed/           # Cleaned and preprocessed datasets
+│   └── features/            # Extracted features for ML models
+├── docs/
+│   ├── setup.md            # Development environment setup
+│   ├── data_sources.md     # Data acquisition and formats
+│   └── preprocessing.md    # Data processing pipeline
+├── notebooks/
+│   ├── exploration/        # Data exploration and analysis
+│   ├── preprocessing/      # Data cleaning and feature engineering
+│   └── modeling/           # Model development and evaluation
+├── src/
+│   ├── data/              # Data loading and preprocessing modules
+│   ├── features/          # Feature engineering utilities
+│   ├── models/            # ML model implementations
+│   ├── visualization/     # Plotting and dashboard utilities
+│   └── utils/             # Common utility functions
+├── models/                # Trained model artifacts
+├── logs/                  # Training and processing logs
+├── tests/                 # Unit and integration tests
+├── requirements.txt       # Python dependencies
+├── .env.example          # Environment configuration template
+├── CONTRIBUTING.md       # Contribution guidelines
+└── README.md             # Project overview and documentation
+```
+
+## Project Status
+
+**Current Phase:** Research and Development
+
+**Completed:**
+- Project setup and documentation framework
+- Development environment configuration
+- Data source identification and API access planning
+
+**In Progress:**
+- Data acquisition pipeline development
+- Preprocessing workflow design
+- Baseline model architecture research
+
+**Upcoming:**
+- Sentinel-1/2 data preprocessing implementation
+- Weather data integration pipeline
+- CNN-LSTM model development
+- Risk classification system
+- Web-based GIS dashboard
+
+**Timeline:** 350 hours over GSoC 2024 period
+**Difficulty:** Medium/Hard
+**Contributors:** Open for GSoC participants and community contributors
+
+## Expected Outcomes 
 This project aims to develop a deep-learning model that predicts wildfire risk in Alaska using a combination of satellite and ground-based weather data. The expected outcome of this project would involve both the dataset preprocessing pipeline and the performance of the developed model. Especially, the dataset preprocessing would include how to process the pre-fire and post-fire images efficiently and integrate the ground-based data with satellite imagery. Expected outcomes include:
 
 Minimum viable product (MVP): 
