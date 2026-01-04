@@ -1,0 +1,63 @@
+# Alaska Wildfire Prediction Configuration
+
+project:
+  name: "Alaska Wildfire Prediction"
+  version: "0.1.0"
+  description: "Wildfire risk prediction using satellite imagery"
+
+paths:
+  data_root: "data/"
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  models: "models/"
+  results: "results/"
+  logs: "logs/"
+
+region:
+  name: "Alaska"
+  bbox:
+    - -170.0
+    - 51.0
+    - -130.0
+    - 72.0
+  epsg: 4326
+
+satellites:
+  sentinel2:
+    bands:
+      - B02
+      - B03
+      - B04
+      - B08
+      - B11
+      - B12
+    resolution: 10
+    cloud_cover_max: 30
+
+  sentinel1:
+    polarizations:
+      - VV
+      - VH
+    resolution: 10
+    orbit: ASCENDING
+
+model:
+  name: CNN_LSTM
+  input_size:
+    - 256
+    - 256
+  num_classes: 3
+
+training:
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.001
+  random_seed: 42
+  splits:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+
+logging:
+  level: INFO
+  log_to_file: true
