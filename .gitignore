@@ -1,0 +1,156 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+*.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Data files (IMPORTANT - satellite imagery is huge!)
+data/
+*.nc
+*.tif
+*.tiff
+*.hdf
+*.h5
+*.he5
+*.zarr
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Models (can be very large)
+models/
+*.pth
+*.pt
+*.h5
+*.ckpt
+*.pb
+*.pkl
+*.pickle
+*.joblib
+
+# Results and Logs
+results/
+logs/
+*.log
+outputs/
+runs/
+wandb/
+mlruns/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+*.env
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+temp/
+tmp/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Downloaded satellite credentials
+.scihubcopernicus
+.earthdata
+credentials.json
+service_account.json
+
+# Large data folders that shouldn't be committed
+raw/
+processed/
+checkpoints/
+best_models/
+
+# Tensorboard
+events.out.tfevents.*
+
+# Weights & Biases
+wandb/
+
+# DVC (Data Version Control)
+.dvc
+*.dvc
+
+# Backup files
+*.bak
+*.backup
+*~
+

@@ -61,3 +61,97 @@ A report on model performance and fire risk metrics.
 **Effort:** 350 Hours
 
 **Difficulty Level:** Medium/Hard
+
+
+# Alaska Wildfire Prediction Using Satellite Imagery
+
+Predicting wildfire risk in Alaska using satellite imagery and weather data.
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Python 3.8+
+- Git
+- 8GB+ RAM recommended
+- GPU recommended for training (but not required)
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/YourUsername/AK-Satellite-Imagery-Wildfire-Prediction.git
+cd AK-Satellite-Imagery-Wildfire-Prediction
+```
+
+2. Create virtual environment:
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
+
+3. Install dependencies:
+```bash
+pip install -r requirements.txt
+pip install -e .  # Install in editable mode
+```
+
+4. Set up credentials (see [Data Collection Guide](docs/data_collection.md))
+
+### Project Structure
+├── config/          # Configuration files
+├── data/           # Data directory (gitignored)
+├── src/            # Source code
+├── notebooks/      # Jupyter notebooks
+├── scripts/        # CLI scripts
+├── tests/          # Unit tests
+└── docs/           # Documentation
+
+## 📊 Data Sources
+
+- **Sentinel-2**: Optical imagery (10m resolution)
+- **Sentinel-1**: SAR imagery (10m resolution)
+- **Landsat 8/9**: Multispectral imagery (30m resolution)
+- **MODIS**: Fire detection (1km resolution)
+- **Weather Data**: ERA5, NOAA
+
+## 🔥 Usage
+
+### Download Data
+```bash
+python scripts/download_data.py --satellite sentinel2 --start-date 2020-01-01 --end-date 2023-12-31
+```
+
+### Preprocess Data
+```bash
+python scripts/preprocess_data.py --input data/raw/ --output data/processed/
+```
+
+### Train Model
+```bash
+python scripts/train_model.py --config config/config.yaml
+```
+
+### Make Predictions
+```bash
+python scripts/predict.py --model models/best_models/cnn_lstm.pth --input data/test/
+```
+
+## 📚 Documentation
+
+- [Installation Guide](docs/installation.md)
+- [Data Collection](docs/data_collection.md)
+- [Model Training](docs/model_training.md)
+- [API Reference](docs/api_reference.md)
+
+## 🤝 Contributing
+
+We welcome contributions! Please see [CONTRIBUTING.md](docs/contributing.md)
+
+## 📝 License
+
+Apache 2.0 - See [LICENSE](LICENSE)
+
+## 📧 Contact
+
+- Mentors: Yali Wang, Arghya Kusum Das
+- Project: [GitHub Repository](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction)
