@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+env/
+
+# Data
+data/
+
+# Node
+node_modules/
+
+# Generated outputs
+*.html
+*.tif
+*.nc
+*.csv
+
+# OS files
+.DS_Store
+Thumbs.db
