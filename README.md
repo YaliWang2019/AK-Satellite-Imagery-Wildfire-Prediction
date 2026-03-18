@@ -25,9 +25,92 @@ Additional ground data sources:
 
 3). Alaska Fire Service (AFS) Wildfire Data: Historical ignition source data (lightning, human activity).
 
-**Current Status:** This project is currently in the research stage.
+## Project Architecture
 
-**Expected Outcomes:** 
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Alaska Wildfire Prediction               │
+└─────────────────────────────────────────────────────────────┘
+                                │
+                                ▼
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Data Sources  │    │  Preprocessing  │    │  ML Pipeline    │
+│                 │    │                 │    │                 │
+│ • Sentinel-1/2  │───▶│ • Cloud Removal │───▶│ • CNN-LSTM      │
+│ • Landsat 8/9   │    │ • Band Selection│    │ • Feature Eng   │
+│ • MODIS/VIIRS   │    │ • CRS Transform │    │ • Risk Classify │
+│ • ERA5 Weather  │    │ • Time Alignment│    │ • Validation    │
+│ • AFS Fire Data │    │ • SAR Analysis  │    │                 │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+                                │                        │
+                                ▼                        ▼
+                    ┌─────────────────┐    ┌─────────────────┐
+                    │  Data Storage   │    │  Visualization  │
+                    │                 │    │                 │
+                    │ • Raw Data      │    │ • GIS Dashboard │
+                    │ • Processed     │    │ • Risk Maps     │
+                    │ • Features      │    │ • Time Series   │
+                    │ • Models        │    │ • Reports       │
+                    └─────────────────┘    └─────────────────┘
+```
+
+## Project Structure
+
+```
+AK-Satellite-Imagery-Wildfire-Prediction/
+├── data/
+│   ├── raw/                 # Original satellite and weather data
+│   ├── processed/           # Cleaned and preprocessed datasets
+│   └── features/            # Extracted features for ML models
+├── docs/
+│   ├── setup.md            # Development environment setup
+│   ├── data_sources.md     # Data acquisition and formats
+│   └── preprocessing.md    # Data processing pipeline
+├── notebooks/
+│   ├── exploration/        # Data exploration and analysis
+│   ├── preprocessing/      # Data cleaning and feature engineering
+│   └── modeling/           # Model development and evaluation
+├── src/
+│   ├── data/              # Data loading and preprocessing modules
+│   ├── features/          # Feature engineering utilities
+│   ├── models/            # ML model implementations
+│   ├── visualization/     # Plotting and dashboard utilities
+│   └── utils/             # Common utility functions
+├── models/                # Trained model artifacts
+├── logs/                  # Training and processing logs
+├── tests/                 # Unit and integration tests
+├── requirements.txt       # Python dependencies
+├── .env.example          # Environment configuration template
+├── CONTRIBUTING.md       # Contribution guidelines
+└── README.md             # Project overview and documentation
+```
+
+## Project Status
+
+**Current Phase:** Research and Development
+
+**Completed:**
+- Project setup and documentation framework
+- Development environment configuration
+- Data source identification and API access planning
+
+**In Progress:**
+- Data acquisition pipeline development
+- Preprocessing workflow design
+- Baseline model architecture research
+
+**Upcoming:**
+- Sentinel-1/2 data preprocessing implementation
+- Weather data integration pipeline
+- CNN-LSTM model development
+- Risk classification system
+- Web-based GIS dashboard
+
+**Timeline:** 350 hours over GSoC 2024 period
+**Difficulty:** Medium/Hard
+**Contributors:** Open for GSoC participants and community contributors
+
+## Expected Outcomes 
 This project aims to develop a deep-learning model that predicts wildfire risk in Alaska using a combination of satellite and ground-based weather data. The expected outcome of this project would involve both the dataset preprocessing pipeline and the performance of the developed model. Especially, the dataset preprocessing would include how to process the pre-fire and post-fire images efficiently and integrate the ground-based data with satellite imagery. Expected outcomes include:
 
 Minimum viable product (MVP): 
@@ -54,9 +137,34 @@ A report on model performance and fire risk metrics.
 
 **Code Challenge:** Experience with multi-band satellite imagery, geospatial data processing (like ArcGIS Pro), and remote sensing.
 
-**Source Code:** [https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction) (New Project)
+## Resources
 
-**Discussion Forum:** [https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions)
+- **Source Code:** [GitHub Repository](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction)
+- **Discussion Forum:** [GitHub Discussions](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions)
+- **Setup Guide:** [docs/setup.md](docs/setup.md)
+- **Configuration Guide:** [docs/configuration.md](docs/configuration.md)
+- **Logging Guide:** [docs/logging.md](docs/logging.md)
+
+## Contributing
+
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for detailed instructions on how to get started.
+
+**Quick Links:**
+- [Setup Guide](docs/setup.md) - Development environment setup
+- [Configuration Guide](docs/configuration.md) - Project paths, API keys, and settings
+- [Logging & Error Handling](docs/logging.md) - Debug and error management best practices
+- [Example Notebook](notebooks/01_data_exploration.ipynb) - Getting started with satellite data and vegetation indices
+- [Discussions](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions) - Ask questions and share ideas
+- [Issues](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/issues) - Report bugs or request features
+
+## Features Implemented
+
+**Vegetation Indices Module** ([src/features](src/features))
+- NDVI (Normalized Difference Vegetation Index) - vegetation health
+- NBR (Normalized Burn Ratio) - burn severity detection
+- NDWI (Normalized Difference Water Index) - vegetation moisture content
+
+See [01_data_exploration.ipynb](notebooks/01_data_exploration.ipynb) for a walkthrough example.
 
 **Effort:** 350 Hours
 
