@@ -142,6 +142,8 @@ A report on model performance and fire risk metrics.
 - **Source Code:** [GitHub Repository](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction)
 - **Discussion Forum:** [GitHub Discussions](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions)
 - **Setup Guide:** [docs/setup.md](docs/setup.md)
+- **Configuration Guide:** [docs/configuration.md](docs/configuration.md)
+- **Logging Guide:** [docs/logging.md](docs/logging.md)
 
 ## Contributing
 
@@ -149,8 +151,20 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 
 **Quick Links:**
 - [Setup Guide](docs/setup.md) - Development environment setup
+- [Configuration Guide](docs/configuration.md) - Project paths, API keys, and settings
+- [Logging & Error Handling](docs/logging.md) - Debug and error management best practices
+- [Example Notebook](notebooks/01_data_exploration.ipynb) - Getting started with satellite data and vegetation indices
 - [Discussions](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions) - Ask questions and share ideas
 - [Issues](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/issues) - Report bugs or request features
+
+## Features Implemented
+
+**Vegetation Indices Module** ([src/features](src/features))
+- NDVI (Normalized Difference Vegetation Index) - vegetation health
+- NBR (Normalized Burn Ratio) - burn severity detection
+- NDWI (Normalized Difference Water Index) - vegetation moisture content
+
+See [01_data_exploration.ipynb](notebooks/01_data_exploration.ipynb) for a walkthrough example.
 
 **Effort:** 350 Hours
 
