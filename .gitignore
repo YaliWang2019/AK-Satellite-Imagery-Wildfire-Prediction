@@ -1,0 +1,10 @@
+.venv
+data
+configs
+Images
+models
+.env
+logs
+scripts
+src
+test
