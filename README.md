@@ -1,63 +1,66 @@
-# Alaska Wildfire Prediction Using Satellite Imagery
+# Wildfire Risk Prediction Pipeline
 
-**Mentors:** Yali Wang (ywang35 -at- alaska.edu) and Arghya Kusum Das (akdas -at- alaska.edu)
+This repository contains a preliminary pipeline for constructing a wildfire dataset and training a baseline model using satellite imagery. It is part of a GSoC proposal focused on **spatiotemporal wildfire risk prediction**.
 
-**Overview:** Given Alaska’s unique wildfire patterns, where large-scale fires occur annually in boreal forests, tundra, and remote wilderness, predicting fire-prone areas can help mitigate disasters and optimize resource allocation. The presence of vegetation (fuel) is necessary for a fire, but the determining factors are weather conditions (humidity, wind speed, temperature) and an ignition source (lightning, human activity, etc.). 
-This project aims to develop a hybrid deep learning model to predict wildfire risk in Alaska by integrating optical, thermal, and synthetic aperture radar (SAR) satellite imagery with ground-based weather data.
-Traditional wildfire prediction relies on weather data, historical fire records, and human observations, which can be delayed or inaccurate in remote areas like Alaska. In contrast, satellite imagery provides real-time, high-resolution insights into vegetation health, thermal anomalies, burn severity mapping, soil moisture, fuel dryness, and even cloud-penetrating fire detection.
+---
 
-Satellite choices:
+## Data Extraction
 
-| Satellite | Resolution | Revisit Frequency | Why Use It? |
-| ------ | ------ | ------ | ------ |
-| Landsat 8 & 9 (NASA/USGS) | 30m (multispectral), 100m (thermal) | 16 days | Tracks pre/post-fire vegetation and burn severity with great detail.|
-| Sentinel-2 (ESA) | 10m (RGB, NIR), 20m (SWIR) | 5 days | High-resolution images for fire risk classification and early warnings. |
-| MODIS (Terra/Aqua, NASA) | 250m (fire detection), 1km (thermal) | Daily | Provides historical fire perimeters and active fire locations. |
-| VIIRS (Suomi NPP & NOAA-20) | 375m (fire detection), 750m (thermal) | Daily | Real-time fire monitoring, capturing active hotspots. |
-| Sentinel-1 (ESA) | 5m - 20m | 6-12 days | SAR imaging for vegetation moisture & burned area mapping. |
-| ALOS-2 (JAXA) | 10m - 100m | 14 days | L-band SAR for detecting dry fuel and terrain changes. |
+For each wildfire event `(lat, lon, t_event)`, we extract satellite imagery representing **pre-fire conditions only**:
 
-Additional ground data sources:
+- Temporal window: `[t_event - Δt, t_event - 1 day]` (no leakage)
+- Spatial region: bounding box around the event
+- Data source: Sentinel-2 Level-2A (Microsoft Planetary Computer)
+- Bands: B04 (Red), B08 (NIR)
+- Cloud cover: < 20%
+- Images sorted by time, keeping the most recent `N`
 
-1). ERA5 Climate Reanalysis (ECMWF): Provides historical & real-time temperature, wind, and humidity data.
+---
 
-2). NOAA NWS Weather Data: Near real-time humidity, wind, and temperature.
+## Dataset Construction
 
-3). Alaska Fire Service (AFS) Wildfire Data: Historical ignition source data (lightning, human activity).
+### Pipeline
 
-**Current Status:** This project is currently in the research stage.
+- Extract wildfire events from VIIRS (lat, lon, date)
+- Filter Sentinel-2 images **before ignition**
+- Align coordinates to image pixels
+- Extract fixed-size patches centered on events
+- Compute **NDVI** for each patch
+- Build an indexed dataset (events, images, timestamps)
 
-**Expected Outcomes:** 
-This project aims to develop a deep-learning model that predicts wildfire risk in Alaska using a combination of satellite and ground-based weather data. The expected outcome of this project would involve both the dataset preprocessing pipeline and the performance of the developed model. Especially, the dataset preprocessing would include how to process the pre-fire and post-fire images efficiently and integrate the ground-based data with satellite imagery. Expected outcomes include:
+### Labeling
 
-Minimum viable product (MVP): 
+- **Fire samples:** patches centered on wildfire locations  
+- **Non-fire samples:** random locations away from fires  
+- Balanced dataset with consistent patch sizes  
 
-Fire risk classification: Given pre-fire satellite images, the model predicts the probability of a fire occurring within a defined time frame like 1 month, 3 months, or 6 months. The classifications should be "High Fire Risk," "Moderate Risk," or "No Risk."
+---
 
-1). Data pipeline development:
+## Baseline Model
 
-Preprocessing satellite images: Band selection, geospatial cropping, cloud removal (For this step, we are mostly interested in analyzing [Sentinel-2 data](https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-2));
+- **Model:** Lightweight CNN (3 conv layers + FC)
+- **Input:** NDVI patches
+- **Objective:** Predict wildfire probability within 30 days
+- **Loss:** Binary cross-entropy
 
-Synthetic Aperture Radar (SAR) analysis: Extracting fuel moisture & terrain features (For this step, we are mostly interested in extracting information like vegetation density and soil moisture from [Sentinel-1 SAR data](https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-1));
+### Risk Levels
 
-Time-series weather data integration: Incorporating temperature, wind, and humidity. We have access to past decades of weather data for almost the past 30 years for multiple different places in Alaska.
+- Low Risk  
+- Moderate Risk  
+- High Risk  
 
-2). Model training and prediction:
+### Evaluation
 
-A hybrid model such as CNN-LSTM that analyzes satellite data and time-series weather trends (CNN-LSTM is just an example. We are open to multiple different types of analysis methodology);
+- 80/20 split *(to be replaced with spatial split)*
+- Metrics: **F1-score, PR-AUC**
 
-A web-based GIS dashboard to visualize fire-prone regions in Alaska;
+**Result:** Model outperforms random and majority baselines, showing NDVI has predictive value.
 
-A report on model performance and fire risk metrics.
+---
 
-**Required Skills:** Python. Experience with deep learning and machine learning.
+## Next Steps
 
-**Code Challenge:** Experience with multi-band satellite imagery, geospatial data processing (like ArcGIS Pro), and remote sensing.
-
-**Source Code:** [https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction) (New Project)
-
-**Discussion Forum:** [https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions](https://github.com/YaliWang2019/AK-Satellite-Imagery-Wildfire-Prediction/discussions)
-
-**Effort:** 350 Hours
-
-**Difficulty Level:** Medium/Hard
+- Spatial cross-validation  
+- Temporal modeling (time series)  
+- Add weather and multi-band features  
+- Explore ConvLSTM / Transformer models  
