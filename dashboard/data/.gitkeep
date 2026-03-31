@@ -1,0 +1,6 @@
+# This folder holds model prediction CSV outputs.
+# The dashboard (dashboard/app.py) will load predictions from here.
+# If empty, the dashboard falls back to built-in synthetic demo data.
+#
+# Expected file: sample_predictions.csv
+# See CONTRIBUTING.md for required column schema.

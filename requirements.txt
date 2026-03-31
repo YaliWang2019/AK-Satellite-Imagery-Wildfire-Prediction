@@ -1,0 +1,38 @@
+# Alaska Wildfire Prediction — Dependencies
+# ==========================================
+# Install with: pip install -r requirements.txt
+
+# ── Dashboard ──────────────────────────────────────────────────────────────
+streamlit>=1.32.0
+folium>=0.16.0
+streamlit-folium>=0.20.0
+
+# ── Data Processing ────────────────────────────────────────────────────────
+numpy>=1.24.0
+pandas>=2.0.0
+
+# ── Geospatial ─────────────────────────────────────────────────────────────
+geopandas>=0.14.0
+shapely>=2.0.0
+pyproj>=3.6.0
+
+# ── Satellite Imagery (Sentinel-2) ─────────────────────────────────────────
+rasterio>=1.3.0
+sentinelhub>=3.10.0
+
+# ── Weather Data ───────────────────────────────────────────────────────────
+cdsapi>=0.6.1          # ERA5 via Copernicus Climate Data Store
+requests>=2.31.0       # NOAA / Open-Meteo API calls
+openmeteo-requests>=1.2.0
+
+# ── Deep Learning ──────────────────────────────────────────────────────────
+torch>=2.1.0
+torchvision>=0.16.0
+
+# ── ML Utilities ───────────────────────────────────────────────────────────
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.13.0
+
+# ── Testing ────────────────────────────────────────────────────────────────
+pytest>=7.4.0
