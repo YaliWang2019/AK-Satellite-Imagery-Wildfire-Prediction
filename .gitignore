@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Data — large satellite files never committed to git
+*.tif
+*.tiff
+*.nc
+*.h5
+*.hdf5
+*.zip
+*.tar.gz
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/
+
+# API keys / credentials — NEVER commit these
+.cdsapirc
+credentials.json
+*.key
+
+# Logs
+*.log
+logs/
